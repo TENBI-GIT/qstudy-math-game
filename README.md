@@ -26,6 +26,7 @@ Q스터디 수학 교습소의 30초 숫자 잡기 웹 게임입니다.
 - 제공받은 캐릭터 시트(`assets/qstudy-characters.png`)를 잘라 쓰는 캐릭터 스프라이트
 - 카카오톡·SNS 등에 링크를 붙였을 때 보이는 미리보기 (Open Graph·Twitter 카드, `assets/og-image.png`)
 - Vercel 배포 및 공유 주소 설정
+- 한글 글꼴(Noto Sans KR)과 숫자 글꼴(Space Grotesk)을 Google Fonts에서 불러와, 글꼴이 없는 기기나 Vercel 미리보기에서도 한글이 깨지지 않게 표시
 - 모바일 화면(폭 599px 이하)에서 글·이미지·버튼 가운데 정렬. 화면 배치는 600px, 1024px 기준으로 바뀝니다.
 
 ## 파일 구성
