@@ -167,6 +167,41 @@
     return shuffle([...distractors]);
   }
 
+  const trackingUrl = (() => {
+    try {
+      const url = new URL(config.trackingUrl);
+      return url.protocol === "https:" && url.hostname === "script.google.com" ? url.href : "";
+    } catch {
+      return "";
+    }
+  })();
+  const visitorKey = "qstudy.visitor.v1";
+  const device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) ? "모바일" : "PC";
+
+  function randomId(prefix) {
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return prefix + "_" + [...bytes].map((byte) => (byte % 36).toString(36)).join("");
+  }
+
+  const visitorId = (() => {
+    try {
+      const saved = localStorage.getItem(visitorKey);
+      if (/^v_[a-z0-9]{6,24}$/.test(saved || "")) return saved;
+      const fresh = randomId("v");
+      localStorage.setItem(visitorKey, fresh);
+      return fresh;
+    } catch {
+      return randomId("v");
+    }
+  })();
+
+  // Sends one game event to the Google Sheet. Failures never affect the game.
+  function report(event, extra = {}) {
+    if (!trackingUrl || !game?.playId) return;
+    const body = JSON.stringify({ event, visitorId, playId: game.playId, ...extra });
+    fetch(trackingUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {});
+  }
+
   function track(event) {
     try {
       const saved = JSON.parse(localStorage.getItem(browserStatsKey) || "{}");
@@ -203,7 +238,7 @@
     $("#share-status").textContent = "";
     pointer = undefined;
     const now = performance.now();
-    game = { score: 0, correct: 0, position: 0.5, endsAt: now + duration, finished: false, round: null };
+    game = { score: 0, correct: 0, position: 0.5, endsAt: now + duration, finished: false, round: null, playId: randomId("p"), consultReported: false, shareReported: false };
     document.documentElement.style.setProperty("--course", courses[selectedCourse].color);
     $("#catcher-label").textContent = courses[selectedCourse].name;
     scoreReadout.textContent = "0";
@@ -212,6 +247,7 @@
     placeCatcher(0.5);
     startRound(now);
     track("start");
+    report("start", { course: selectedCourse, grade: selectedGrade, device });
     frame = requestAnimationFrame(tick);
   }
 
@@ -315,6 +351,7 @@
     $("#result-consult-title").textContent = courses[selectedCourse].name + " 상담";
     $("#consult-title").textContent = courses[selectedCourse].name + " 상담 안내";
     track("finish");
+    report("finish", { score: game.score, correct: game.correct });
     showScreen("result");
   }
 
@@ -369,7 +406,20 @@
     $("#consult-pending").hidden = true;
     link.addEventListener("click", () => track("consultationClick"));
   }
-  $('[data-go="consult"]').addEventListener("click", () => track("consultationView"));
+  $('[data-go="consult"]').addEventListener("click", () => {
+    track("consultationView");
+    if (game && !game.consultReported) {
+      game.consultReported = true;
+      report("consultView");
+    }
+  });
+
+  function reportShare() {
+    if (game && !game.shareReported) {
+      game.shareReported = true;
+      report("share");
+    }
+  }
 
   function shareUrl() {
     const configured = httpsUrl(config.publicGameUrl);
@@ -395,6 +445,7 @@
       if (url && navigator.share) {
         try {
           await navigator.share({ title: "Q스터디 숫자 잡기", text: message, url });
+          reportShare();
           return;
         } catch (error) {
           if (error.name === "AbortError") return;
@@ -404,6 +455,7 @@
       const field = $("#share-text");
       field.value = copy;
       $("#share-panel").hidden = false;
+      reportShare();
       try {
         await navigator.clipboard.writeText(copy);
         if (version === resultVersion && currentScreen === "result") $("#share-status").textContent = "공유 문구를 복사했습니다.";
