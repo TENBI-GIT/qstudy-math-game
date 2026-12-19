@@ -27,6 +27,7 @@ function doPost(e) {
       if (!course || !(grade >= 1 && grade <= 6)) return reply("bad-course");
       const device = data.device === "모바일" ? "모바일" : "PC";
       sheet.appendRow([new Date(), data.visitorId, data.playId, course, grade + "학년", "", "", "X", "X", device]);
+      sheet.getRange(sheet.getLastRow(), 1).setNumberFormat("yyyy-mm-dd hh:mm:ss");
       return reply("ok");
     }
 
