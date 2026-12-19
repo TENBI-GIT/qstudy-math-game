@@ -1,13 +1,51 @@
 # Q스터디 · 정답을 잡아라!
 
-`index.html`을 브라우저에서 열면 별도 설치 없이 실행됩니다. 로컬 URL로 미리 볼 때는 프로젝트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 `http://127.0.0.1:8000/`을 여세요.
+Q스터디 수학 교습소의 30초 숫자 잡기 웹 게임입니다.
 
-초등·중등·고등 과정과 학년을 고르면 30초 도전이 시작됩니다. 막대를 좌우로 움직이거나 숫자를 직접 눌러 잡을 수 있습니다. 데스크톱에서는 방향키도 지원합니다. 정답 하나당 100점이며, 오답이나 놓친 숫자는 감점하지 않습니다.
+## 링크
 
-## 운영 주소 설정
+| 구분 | 주소 |
+| --- | --- |
+| 게임 (운영) | https://qstudy-math-game.vercel.app/ |
+| 소스 코드 | https://github.com/TENBI-GIT/qstudy-math-game |
+| 링크 미리보기 이미지 | https://qstudy-math-game.vercel.app/assets/og-image.png |
 
-- `site-config.js`의 `consultationUrl`에 실제 상담 예약의 HTTPS 주소를 넣으면 상담 신청 버튼이 표시됩니다.
-- `publicGameUrl`에 공개 게임 URL을 넣으면 해당 주소를 공유합니다. 비워 두면 HTTPS로 서비스되는 현재 페이지의 주소를 사용합니다. 로컬 실행 중에는 점수 문구만 공유합니다.
-- 과정별 시작·완료·상담 안내 보기·상담 링크 클릭 횟수는 현재 브라우저의 `qstudy.campaign.v1` 항목에 저장됩니다. 기기 간 집계는 서버 저장소 연결이 필요한 별도 작업입니다.
+`main` 브랜치에 푸시하면 Vercel이 자동으로 운영 주소에 배포합니다.
 
-모바일 우선 레이아웃에 600px과 1024px 기준으로 화면 배치를 바꿉니다. `index.html`, `styles.css`, `game.js`, `site-config.js`, `favicon.svg`, `assets/`를 같은 경로에 배치하면 정적 호스팅에서 실행할 수 있습니다. `assets/qstudy-characters.png`는 제공받은 원본 캐릭터 시트입니다.
+## 게임 방법
+
+1. 초등·중등·고등 과정과 학년을 고릅니다.
+2. 30초 동안 떨어지는 숫자 중 문제의 정답을 잡습니다. 막대를 좌우로 움직이거나 숫자를 직접 누르며, 데스크톱에서는 방향키도 쓸 수 있습니다.
+3. 정답 하나당 100점이며, 오답이나 놓친 숫자는 감점하지 않습니다.
+4. 결과 화면에서 다시 도전하거나 친구에게 공유하고, 수학 상담 안내를 볼 수 있습니다.
+
+## 작업 내용
+
+- 과정·학년별 문제가 나오는 30초 숫자 잡기 게임 (`index.html`, `game.js`, `styles.css`)
+- 제공받은 캐릭터 시트(`assets/qstudy-characters.png`)를 잘라 쓰는 캐릭터 스프라이트
+- 카카오톡·SNS 등에 링크를 붙였을 때 보이는 미리보기 (Open Graph·Twitter 카드, `assets/og-image.png`)
+- Vercel 배포 및 공유 주소 설정
+- 모바일 화면(폭 599px 이하)에서 글·이미지·버튼 가운데 정렬. 화면 배치는 600px, 1024px 기준으로 바뀝니다.
+
+## 파일 구성
+
+| 파일 | 내용 |
+| --- | --- |
+| `index.html` | 화면 구성, 링크 미리보기 정보 |
+| `styles.css` | 디자인과 반응형 레이아웃 |
+| `game.js` | 게임 진행, 점수, 공유, 상담 버튼 |
+| `site-config.js` | 상담 예약 주소와 공유 주소 설정 |
+| `favicon.svg` | 브라우저 탭 아이콘 |
+| `assets/qstudy-characters.png` | 원본 캐릭터 시트 |
+| `assets/og-image.png` | 링크 미리보기 이미지 (1200×630) |
+
+## 설정 (`site-config.js`)
+
+- `consultationUrl`: 상담 예약 HTTPS 주소. 비어 있으면 상담 화면에 "온라인 상담 예약은 준비 중입니다."가 표시되고, 주소를 넣으면 "상담 신청하기" 버튼이 나타납니다.
+- `publicGameUrl`: 공유할 게임 주소. 현재 `https://qstudy-math-game.vercel.app/`로 설정되어 있습니다.
+
+과정별 시작·완료·상담 안내 보기·상담 링크 클릭 횟수는 각 브라우저의 `qstudy.campaign.v1` 항목에만 저장되며, 기기 간 집계는 하지 않습니다.
+
+## 로컬 실행
+
+설치 없이 `index.html`을 브라우저에서 열면 됩니다.
