@@ -252,3 +252,22 @@ legend { margin-bottom: 7px; font-weight: 850; font-size: .875rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+@media (max-width: 599px) {
+  /* Mobile: center headings, copy and cards */
+  .hero-copy { justify-items: center; text-align: center; }
+  .track-legend { justify-content: center; }
+  .screen > h1, .lede { text-align: center; }
+  legend { width: 100%; text-align: center; }
+  .result-card, .consult-card { justify-items: center; text-align: center; }
+  .result-mascot, .consult-mascot { position: static; transform: none; }
+  .result-course, .consult-card .eyebrow, .consult-card h1, .consult-card h2 { padding-right: 0; }
+  .result-total { justify-content: center; }
+  .result-card .actions, .consult-card .button { width: 100%; }
+  .result-card .text-button, .consult-card .button { justify-self: center; }
+  #share-panel { width: 100%; text-align: left; }
+  .brand { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .actions { justify-content: center; }
+  .course-card { justify-items: center; text-align: center; padding: 14px 40px; }
+  .course-mascot { position: static; transform: none; width: 56px; }
+}
