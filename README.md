@@ -9,6 +9,7 @@ Q스터디 수학 교습소의 30초 숫자 잡기 웹 게임입니다.
 | 게임 (운영) | https://qstudy-math-game.vercel.app/ |
 | 소스 코드 | https://github.com/TENBI-GIT/qstudy-math-game |
 | 링크 미리보기 이미지 | https://qstudy-math-game.vercel.app/assets/og-image.png |
+| 상담 예약 | 미정 (정해지면 `site-config.js`의 `consultationUrl`에 입력) |
 
 `main` 브랜치에 푸시하면 Vercel이 자동으로 운영 주소에 배포합니다.
 
@@ -41,7 +42,7 @@ Q스터디 수학 교습소의 30초 숫자 잡기 웹 게임입니다.
 
 ## 설정 (`site-config.js`)
 
-- `consultationUrl`: 상담 예약 HTTPS 주소. 비어 있으면 상담 화면에 "온라인 상담 예약은 준비 중입니다."가 표시되고, 주소를 넣으면 "상담 신청하기" 버튼이 나타납니다.
+- `consultationUrl`: 상담 예약 HTTPS 주소. 아직 미정이라 비워 두었습니다. 비어 있으면 상담 화면에 "온라인 상담 예약은 준비 중입니다."가 표시되고, 주소를 넣으면 "상담 신청하기" 버튼이 나타납니다.
 - `publicGameUrl`: 공유할 게임 주소. 현재 `https://qstudy-math-game.vercel.app/`로 설정되어 있습니다.
 
 과정별 시작·완료·상담 안내 보기·상담 링크 클릭 횟수는 각 브라우저의 `qstudy.campaign.v1` 항목에만 저장되며, 기기 간 집계는 하지 않습니다.
