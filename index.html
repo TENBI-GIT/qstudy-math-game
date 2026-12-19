@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecff">
+  <meta name="description" content="Q스터디 수학 교습소의 30초 숫자 잡기. 내 학년에 맞는 수학 문제에 도전해 보세요.">
+  <title>정답을 잡아라! | Q스터디 수학 교습소</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="shell" id="app">
+    <header class="brand">
+      <a class="brand-link" href="./index.html" aria-label="Q스터디 수학 교습소 처음 화면">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Q스터디 <span class="brand-sub">수학 교습소</span></span>
+      </a>
+      <span class="course-pill" id="active-course" hidden></span>
+    </header>
+
+    <main>
+      <section id="intro" class="screen" aria-labelledby="intro-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="kicker"><span aria-hidden="true"></span>30초 숫자 잡기</p>
+            <h1 id="intro-title" tabindex="-1">정답을<br>잡아라<span>!</span></h1>
+            <p class="hero-description">내 학년에 맞는 수학 문제를 풀고,<br class="mobile-break"> 떨어지는 숫자 중 정답을 잡으세요.</p>
+          </div>
+          <div class="hero-art" aria-label="게임 예시. 8 더하기 7의 정답 15를 잡아요." role="img">
+            <span class="art-equation">8 + 7 = ?</span>
+            <div class="art-lanes" aria-hidden="true"></div>
+            <span class="character char-plus art-plus" aria-hidden="true"></span>
+            <span class="character char-times art-times" aria-hidden="true"></span>
+            <span class="character char-twelve art-number art-left" aria-hidden="true"></span>
+            <span class="character char-eighteen art-number art-right" aria-hidden="true"></span>
+            <span class="character char-fifteen art-number art-answer" aria-hidden="true"></span>
+            <span class="art-points" aria-hidden="true">+100</span>
+            <span class="character char-catcher art-catcher" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="button primary hero-action" data-go="select">도전 고르기</button>
+        </div>
+        <div class="track-legend" aria-label="도전 과정">
+          <span class="elementary"><i class="character char-elementary" aria-hidden="true"></i>초등 수학</span>
+          <span class="middle"><i class="character char-middle" aria-hidden="true"></i>중등 수학</span>
+          <span class="high"><i class="character char-high" aria-hidden="true"></i>고등 수학</span>
+        </div>
+      </section>
+
+      <section id="select" class="screen narrow" aria-labelledby="select-title" hidden>
+        <h1 id="select-title" tabindex="-1">어떤 수학에<br class="mobile-break"> 도전할까요?</h1>
+        <p class="lede">과정과 학년을 고르면, 그 과정의 색으로 된 막대를 사용해요.</p>
+        <form id="setup-form">
+          <fieldset>
+            <legend>수학 과정</legend>
+            <div class="course-grid">
+              <label class="course-card elementary">
+                <input type="radio" name="course" value="elementary" required>
+                <i class="character char-elementary course-mascot" aria-hidden="true"></i>
+                <span class="course-label">초등 수학</span>
+                <strong>연산 도전</strong><span>8 + 7 = ?</span>
+              </label>
+              <label class="course-card middle">
+                <input type="radio" name="course" value="middle" required>
+                <i class="character char-middle course-mascot" aria-hidden="true"></i>
+                <span class="course-label">중등 수학</span>
+                <strong>개념 도전</strong><span>3x + 5 = 20</span>
+              </label>
+              <label class="course-card high">
+                <input type="radio" name="course" value="high" required>
+                <i class="character char-high course-mascot" aria-hidden="true"></i>
+                <span class="course-label">고등 수학</span>
+                <strong>내신 도전</strong><span>f(x) = x² − 3x + 2</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="grade-group" hidden>
+            <legend>학년</legend>
+            <div class="grades" id="grades"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="button primary" type="submit" id="start-game" disabled>30초 도전 시작</button>
+            <button class="button secondary" type="button" data-go="intro">처음으로</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="play" class="screen play-screen" aria-label="숫자 잡기 게임" hidden>
+        <h1 class="sr-only" tabindex="-1" id="play-title">정답을 잡아라!</h1>
+        <div class="hud">
+          <div class="meter" id="time-meter">
+            <i class="character char-time meter-mascot" aria-hidden="true"></i>
+            <span class="meter-label">남은 시간</span>
+            <strong id="time-readout" class="digits">00:30</strong>
+            <div class="time-track" aria-hidden="true"><span id="time-fill"></span></div>
+          </div>
+          <div class="meter">
+            <i class="character char-star meter-mascot" aria-hidden="true"></i>
+            <span class="meter-label">현재 점수</span>
+            <div><strong id="score-readout" class="digits">0</strong><span class="score-unit">점</span></div>
+          </div>
+        </div>
+
+        <div class="question" aria-live="polite" aria-atomic="true">
+          <span id="question-instruction"></span>
+          <p id="question-equation"></p>
+        </div>
+
+        <div id="board" class="board" role="group" aria-label="숫자 잡기 게임판">
+          <div class="board-lanes" aria-hidden="true"></div>
+          <div class="hit-line" aria-hidden="true"></div>
+          <div id="catcher" class="catcher" aria-hidden="true"><i class="character char-catcher" aria-hidden="true"></i><span id="catcher-label"></span></div>
+          <button type="button" class="tile" data-lane="0">0</button>
+          <button type="button" class="tile" data-lane="1">0</button>
+          <button type="button" class="tile" data-lane="2">0</button>
+        </div>
+        <div class="game-controls">
+          <button type="button" class="button secondary move" data-move="-1">왼쪽</button>
+          <div class="feedback-wrap"><i id="feedback-character" class="character char-plus" aria-hidden="true"></i><p id="game-feedback" role="status" aria-live="polite">막대를 움직이거나 숫자를 눌러 잡으세요.</p></div>
+          <button type="button" class="button secondary move" data-move="1">오른쪽</button>
+        </div>
+        <button type="button" class="button text-button" id="leave-game">도전 끝내기</button>
+      </section>
+
+      <section id="result" class="screen narrow" aria-labelledby="result-title" hidden>
+        <h1 id="result-title" tabindex="-1">도전 완료!</h1>
+        <div class="result-grid">
+          <div class="result-card">
+            <i class="character char-star result-mascot" aria-hidden="true"></i>
+            <p class="result-course" id="result-course"></p>
+            <div class="result-total"><strong class="digits" id="result-score">0</strong><span>점</span></div>
+            <p id="result-correct"></p>
+            <div class="actions">
+              <button type="button" class="button primary" id="replay">한 판 더</button>
+              <button type="button" class="button secondary with-character" id="share"><i class="character char-share" aria-hidden="true"></i>친구에게 공유</button>
+            </div>
+            <button type="button" class="button text-button" data-go="select">다른 과정 고르기</button>
+            <div id="share-panel" hidden>
+              <label for="share-text">공유 문구</label>
+              <textarea readonly id="share-text" rows="3"></textarea>
+              <p id="share-status" role="status"></p>
+            </div>
+          </div>
+          <aside class="consult-card">
+            <i class="character char-consult consult-mascot" aria-hidden="true"></i>
+            <p class="eyebrow">Q스터디 수학 교습소</p>
+            <h2 id="result-consult-title"></h2>
+            <p>어려운 단원이나 문제 유형이 있다면, 어떻게 공부하면 좋을지 수업 상담에서 함께 살펴봐요.</p>
+            <button type="button" class="button secondary" data-go="consult">수학 상담 안내 보기</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="consult" class="screen narrow" aria-labelledby="consult-title" hidden>
+        <div class="consult-card standalone">
+          <i class="character char-consult consult-mascot" aria-hidden="true"></i>
+          <p class="eyebrow">Q스터디 수학 교습소</p>
+          <h1 id="consult-title" tabindex="-1">수학 상담 안내</h1>
+          <p>지금 배우는 단원과 어려운 문제 유형을 바탕으로 학습 방향을 함께 살펴봐요.</p>
+          <a class="button primary" id="consult-link" hidden>상담 신청하기</a>
+          <p class="consult-pending" id="consult-pending">온라인 상담 예약은 준비 중입니다.</p>
+          <button type="button" class="button secondary" data-go="result">결과로 돌아가기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
